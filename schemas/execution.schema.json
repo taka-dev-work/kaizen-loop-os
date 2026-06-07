@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kaizen-loop-os/execution",
+  "title": "Execution Plan",
+  "description": "Structured execution plan output",
+  "type": "object",
+  "required": ["decision", "executionGoal", "scope", "requiredOutputs", "tasks", "kpis"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "description": "The decision this execution implements"
+    },
+    "executionGoal": {
+      "type": "string",
+      "description": "One sentence stating what this execution phase achieves"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "do": { "type": "array", "items": { "type": "string" } },
+        "doNotDo": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "requiredOutputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["output", "description", "completionCriteria"],
+        "properties": {
+          "output": { "type": "string" },
+          "description": { "type": "string" },
+          "completionCriteria": { "type": "string" },
+          "owner": { "type": "string" },
+          "dueDate": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["task", "estimatedMinutes"],
+        "properties": {
+          "task": { "type": "string" },
+          "outputItServes": { "type": "string" },
+          "owner": { "type": "string" },
+          "estimatedMinutes": { "type": "integer", "minimum": 1 },
+          "deadline": { "type": "string", "format": "date" },
+          "doneWhen": { "type": "string" },
+          "priority": { "type": "string", "enum": ["P1", "P2", "P3"] }
+        }
+      }
+    },
+    "kpis": {
+      "type": "object",
+      "properties": {
+        "actionKpis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kpi": { "type": "string" },
+              "target": { "type": "string" },
+              "measurement": { "type": "string" },
+              "frequency": { "type": "string" }
+            }
+          }
+        },
+        "responseKpis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kpi": { "type": "string" },
+              "target": { "type": "string" },
+              "measurement": { "type": "string" },
+              "frequency": { "type": "string" }
+            }
+          }
+        },
+        "outcomeKpis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kpi": { "type": "string" },
+              "target": { "type": "string" },
+              "measurement": { "type": "string" },
+              "frequency": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "aiVsHumanSplit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": { "type": "string" },
+          "aiRole": { "type": "string" },
+          "humanRole": { "type": "string" }
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "improvementReviewDate": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

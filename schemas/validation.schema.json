@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kaizen-loop-os/validation",
+  "title": "Validation Design",
+  "description": "Structured validation design output",
+  "type": "object",
+  "required": ["hypothesisTested", "validationQuestion", "target", "testDesign", "period", "successConditions", "failureConditions"],
+  "properties": {
+    "hypothesisTested": {
+      "type": "string",
+      "description": "The exact hypothesis being tested"
+    },
+    "validationQuestion": {
+      "type": "string",
+      "description": "The specific question this test will answer"
+    },
+    "target": {
+      "type": "object",
+      "required": ["description", "sampleSize"],
+      "properties": {
+        "description": { "type": "string" },
+        "sampleSize": { "type": "integer", "minimum": 1 },
+        "recruitmentMethod": { "type": "string" }
+      }
+    },
+    "testDesign": {
+      "type": "object",
+      "required": ["method", "channel"],
+      "properties": {
+        "method": { "type": "string" },
+        "channel": { "type": "string" },
+        "materialsNeeded": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "setupTimeHours": { "type": "number" }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": ["startDate", "endDate", "durationDays"],
+      "properties": {
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "durationDays": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "minimumOutputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "successConditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["condition", "threshold", "measurementMethod"],
+        "properties": {
+          "condition": { "type": "string" },
+          "threshold": { "type": "string" },
+          "measurementMethod": { "type": "string" }
+        }
+      }
+    },
+    "failureConditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["condition", "threshold", "measurementMethod"],
+        "properties": {
+          "condition": { "type": "string" },
+          "threshold": { "type": "string" },
+          "measurementMethod": { "type": "string" }
+        }
+      }
+    },
+    "strongSignals": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "weakSignals": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "outOfScope": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

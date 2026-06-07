@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kaizen-loop-os/decision",
+  "title": "Decision",
+  "description": "Structured decision output after validation review",
+  "type": "object",
+  "required": ["validationSummary", "decision", "reason", "nextAction"],
+  "properties": {
+    "validationSummary": {
+      "type": "object",
+      "properties": {
+        "hypothesisTested": { "type": "string" },
+        "period": { "type": "string" },
+        "sampleSize": { "type": "integer" },
+        "method": { "type": "string" }
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": { "type": "string" },
+          "successCondition": { "type": "string" },
+          "actualResult": { "type": "string" },
+          "met": { "type": "boolean" }
+        }
+      }
+    },
+    "signalClassification": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string",
+          "enum": ["strong_positive", "weak_positive", "neutral", "weak_negative", "strong_negative"]
+        },
+        "secondary": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "counterInterpretation": {
+      "type": "string",
+      "description": "Alternative explanation for the results"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["continue", "improve_and_retest", "pivot", "hold", "stop"]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "resourceAllocation": {
+      "type": "object",
+      "properties": {
+        "stop": { "type": "array", "items": { "type": "string" } },
+        "start": { "type": "array", "items": { "type": "string" } },
+        "keep": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "nextAction": {
+      "type": "object",
+      "properties": {
+        "immediateAction": { "type": "string" },
+        "outputToCreateToday": { "type": "string" },
+        "nextReviewDate": { "type": "string", "format": "date" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "decidedBy": { "type": "string" },
+        "decidedAt": { "type": "string", "format": "date" },
+        "confidenceLevel": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    }
+  }
+}

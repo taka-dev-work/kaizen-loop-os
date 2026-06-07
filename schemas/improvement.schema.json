@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kaizen-loop-os/improvement",
+  "title": "Improvement Analysis",
+  "description": "Structured improvement analysis and next hypothesis output",
+  "type": "object",
+  "required": ["originalHypothesis", "results", "nextHypothesis"],
+  "properties": {
+    "originalHypothesis": {
+      "type": "string"
+    },
+    "executionPeriod": {
+      "type": "object",
+      "properties": {
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" }
+      }
+    },
+    "results": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" },
+        "metricsComparison": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "metric": { "type": "string" },
+              "predicted": { "type": "string" },
+              "actual": { "type": "string" },
+              "gap": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "signalClassification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "signal": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["strong_positive", "weak_positive", "neutral", "weak_negative", "strong_negative"]
+          },
+          "implication": { "type": "string" }
+        }
+      }
+    },
+    "correctAssumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assumption": { "type": "string" },
+          "whyCorrect": { "type": "string" }
+        }
+      }
+    },
+    "incorrectAssumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assumption": { "type": "string" },
+          "whatHappenedInstead": { "type": "string" },
+          "rootCause": { "type": "string" }
+        }
+      }
+    },
+    "unexpectedLearning": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["positive", "negative", "neutral"] },
+          "finding": { "type": "string" },
+          "implication": { "type": "string" }
+        }
+      }
+    },
+    "improvementTarget": {
+      "type": "string"
+    },
+    "variablesToChange": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "variable": { "type": "string" },
+          "currentState": { "type": "string" },
+          "targetState": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "variablesToKeep": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "nextHypothesis": {
+      "type": "object",
+      "required": ["statement", "falsifyingEvidence"],
+      "properties": {
+        "statement": {
+          "type": "string",
+          "description": "If we [change X], then [outcome Y] will occur, because [reason Z]."
+        },
+        "falsifyingEvidence": {
+          "type": "string",
+          "description": "What result would prove this hypothesis wrong"
+        }
+      }
+    },
+    "nextValidationDesign": {
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "method": { "type": "string" },
+        "period": { "type": "string" },
+        "sampleSize": { "type": "integer" },
+        "successCondition": { "type": "string" },
+        "failureCondition": { "type": "string" }
+      }
+    }
+  }
+}

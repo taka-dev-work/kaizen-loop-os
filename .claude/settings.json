@@ -1,0 +1,23 @@
+{
+  "name": "Kaizen Loop OS",
+  "description": "AI agent operating system for Question → Hypothesis → Validation → Decision → Execution → Improvement",
+  "version": "1.0.0",
+  "defaultAgent": "orchestrator",
+  "agents": {
+    "orchestrator": ".claude/agents/orchestrator.md",
+    "question-architect": ".claude/agents/question-architect.md",
+    "hypothesis-critic": ".claude/agents/hypothesis-critic.md",
+    "validation-designer": ".claude/agents/validation-designer.md",
+    "decision-judge": ".claude/agents/decision-judge.md",
+    "execution-planner": ".claude/agents/execution-planner.md",
+    "improvement-analyst": ".claude/agents/improvement-analyst.md"
+  },
+  "commands": {
+    "run-q2e": ".claude/commands/run-q2e.md",
+    "design-validation": ".claude/commands/design-validation.md",
+    "plan-execution": ".claude/commands/plan-execution.md",
+    "review-improvement": ".claude/commands/review-improvement.md"
+  },
+  "outputDirectory": "output/",
+  "defaultOutputFormat": "markdown"
+}
