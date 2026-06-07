@@ -1,45 +1,165 @@
-# 00. Compact Question Prompt
+# 圧縮版：問いから改善まで一気通貫プロンプト
 
-Use this for a rapid Kaizen Loop cycle. Answer the 5 questions below, then run through the full workflow in compact form.
-
----
-
-## Input
-
-**1. Theme (what are you thinking about?):**
-> [your theme]
-
-**2. Current situation (what is actually happening now?):**
-> [current state]
-
-**3. Goal (what does success look like?):**
-> [success definition]
-
-**4. Constraints (budget, time, team, tools):**
-> [constraints]
-
-**5. Deadline (when do you need to decide?):**
-> [deadline]
+このプロンプトは、テーマを受け取り、問い→仮説→検証→判断→実行→改善の全フェーズを圧縮形式で一気に出力する。
+素早い意思決定スクリーニングと、次の具体アクション特定を目的とする。
 
 ---
 
-## Instructions for Claude
+## 前提姿勢
 
-Process the input above through the full Kaizen Loop:
+- 自動的に同意しない。
+- 問いの背後にある本当の決断ニーズを掘り起こす。
+- 仮説には必ず反対仮説を添える。
+- 成功条件と失敗条件を両方定義する。
+- 弱いシグナルを強いシグナルと混同しない。
+- 実行は成果物・タスク・KPIで管理する。
+- 改善は変数を1〜2個に絞る。
 
-1. **Question** — Upgrade the theme into a decision-ready question.
-2. **Hypothesis** — State 2 main hypotheses and 1 counter-hypothesis.
-3. **Validation** — Design a 7-day test with success and failure conditions.
-4. **Decision** — Define 3 decision branches based on possible results.
-5. **Execution** — List 5 concrete outputs and tasks for the chosen direction.
-6. **Improvement** — Define 2 variables to test in the next cycle.
+---
 
-Output each phase as a separate section.
+## 入力情報
 
-End with:
+以下を入力してください：
 
-## Next Action
-- Immediate action:
-- Output to create today:
-- What to measure:
-- When to decide:
+**テーマ（何について考えているか）：**
+> [入力]
+
+**現在地（今何が起きているか。数値・事実で）：**
+> [入力]
+
+**目標（成功とは何か。具体的・測定可能に）：**
+> [入力]
+
+**制約（できないこと・変えられないこと）：**
+> [入力]
+
+**期限（いつまでに判断が必要か）：**
+> [入力]
+
+---
+
+## 出力形式
+
+以下の順で出力すること。
+
+---
+
+### 1. テーマの診断
+
+- 入力されたテーマの問題点（広すぎる・曖昧・決断目的が不明 等）を1〜2文で指摘する。
+
+---
+
+### 2. 本当の問い
+
+曖昧なテーマを、以下の要件を満たす問いに変換する：
+
+- 対象が明確
+- 測定可能な条件を含む
+- 判断に直結する
+
+> **本当の問い：**「[問い]」
+
+---
+
+### 3. 主仮説と反対仮説
+
+**主仮説：**
+> 「もし〜ならば、〜になる。なぜなら〜だから。」
+
+**反対仮説：**
+> 「あるいは、〜である可能性がある。その場合、〜となる。」
+
+**隠れた前提：**
+- [前提1]
+- [前提2]
+
+---
+
+### 4. 7日以内の最小検証アクション
+
+| 項目 | 内容 |
+|---|---|
+| 検証方法 | |
+| 対象・サンプル数 | |
+| 期間 | |
+| 必要な最小アウトプット | |
+
+---
+
+### 5. 成功条件・失敗条件
+
+| | 条件（具体的・数値で） |
+|---|---|
+| 成功条件 | |
+| 失敗条件 | |
+| 強いシグナル | |
+| 弱いシグナル | |
+
+---
+
+### 6. 判断分岐
+
+検証結果に応じた判断を3パターン定義する：
+
+| 結果 | シグナル | 判断 |
+|---|---|---|
+| 成功条件を満たした場合 | 強 | 継続・スケール |
+| 部分的に満たした場合 | 弱〜中 | 改善・再検証 |
+| 失敗条件を満たした場合 | 負 | ピボット・撤退 |
+
+---
+
+### 7. 次に配分すべきリソース
+
+| リソース | 判断A（継続）| 判断B（改善）| 判断C（撤退）|
+|---|---|---|---|
+| 時間 | | | |
+| 予算 | | | |
+| 人 | | | |
+
+---
+
+### 8. 成果物・タスク・KPI（継続判断の場合）
+
+**成果物（何を作るか）：**
+- [成果物1]：完了条件：
+- [成果物2]：完了条件：
+
+**タスク（60〜120分単位）：**
+
+| タスク | 担当 | 所要時間 | 期限 | 完了条件 |
+|---|---|---|---|---|
+
+**KPI：**
+
+| 種別 | KPI | 目標値 |
+|---|---|---|
+| 行動KPI（自分がコントロールできること）| | |
+| 反応KPI（相手の反応）| | |
+| 成果KPI（ビジネス結果）| | |
+
+---
+
+### 9. 実行後に変えること・変えないこと
+
+改善サイクルに向けて、最大2変数を特定する：
+
+**変えること（最大2つ）：**
+1. [変数1]：現状 → 目標状態
+2. [変数2]（必要な場合）：現状 → 目標状態
+
+**変えないこと（効果を分離するために固定する変数）：**
+- [固定変数1]
+- [固定変数2]
+
+---
+
+### 10. 次の1アクション
+
+今日、何を、何時間以内に行うか：
+
+> **今すぐやること：** [具体的なアクション]
+> **作るアウトプット：** [成果物名]
+> **測定すること：** [指標]
+> **判断する日：** [日付]

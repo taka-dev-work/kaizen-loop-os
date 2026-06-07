@@ -100,3 +100,37 @@ Every output must end with:
 - What to measure:
 - When to decide:
 ```
+
+## Source-of-Truth Prompt Files
+
+The prompt files under `/prompts` are the canonical prompt definitions for this repository.
+
+When executing this OS, always refer to these files as the source of truth:
+
+- `prompts/00_compact_question_prompt.md` — Compact prompt for quick question screening and full-loop output
+- `prompts/01_full_meta_prompt.md` — Full meta prompt: Question → Hypothesis → Validation → Decision → Execution → Improvement (all 6 STEPs)
+- `prompts/02_execution_prompt_full.md` — Execution-only prompt: outputs, tasks, schedule, KPIs, execution logs
+- `prompts/03_improvement_prompt_full.md` — Improvement-only prompt: post-execution learning, next hypothesis, next validation
+
+**Do not simplify, summarize, or replace these prompts unless the user explicitly asks.**
+
+Use them according to the phase:
+
+| Situation | Prompt to Use |
+|---|---|
+| User has a vague theme or needs quick screening | `prompts/00_compact_question_prompt.md` |
+| User needs the full strategic reasoning workflow | `prompts/01_full_meta_prompt.md` |
+| User has a decision and needs execution planning | `prompts/02_execution_prompt_full.md` |
+| User has execution results and needs improvement design | `prompts/03_improvement_prompt_full.md` |
+
+## Key Numerical Thresholds
+
+When designing validations and evaluating signals, apply these defaults unless the user specifies otherwise:
+
+- **Validation period:** 7 days preferred; maximum 14 days for first cycle
+- **Minimum sample size:** 5 interviews or 50 data points for behavioral signals
+- **Strong signal threshold:** Results that clearly and consistently meet success conditions
+- **Weak signal threshold:** Results that partially meet success conditions (require additional testing before concluding)
+- **Variables to change per improvement cycle:** Maximum 2
+- **Outreach before concluding demand:** Minimum 10-20 direct contacts; do not conclude from fewer than 5
+- **Conversion rate baseline for pre-sales:** ≥20% of approached contacts committing = strong signal

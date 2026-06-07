@@ -1,32 +1,49 @@
 # Plan Execution
 
+**Source of truth:** `prompts/02_execution_prompt_full.md`
+
 Use this command when a decision has been made and needs to be converted into a concrete execution plan.
 
-## Input
+## When to Use
+
+- User has made a clear decision (Continue / Improve / Pivot)
+- User needs to translate the decision into tasks, outputs, schedule, and KPIs
+- User needs an execution log design for tracking progress
+
+Do NOT use this command if the decision has not been made yet — return to `/run-q2e` or `/design-validation` first.
+
+## Input to Collect
 
 Ask the user for:
 
-- The decision that was made
-- Goal of this execution phase
-- Available resources (time, budget, team, tools)
-- Deadline
-- Constraints
+1. The decision that was made (what are we executing?)
+2. Goal of this execution phase (what does success look like — measurable)
+3. Resources available (time, budget, team, tools)
+4. Constraints (what cannot change, what is explicitly out of scope)
+5. Deadline (start date and end date)
 
 ## Process
 
-1. Confirm the decision is clear and actionable.
-2. Define scope (do / do not do).
-3. List required outputs.
-4. Break tasks into 60-120 minute units.
-5. Assign KPIs.
-6. Separate AI tasks from human decisions.
+Follow `prompts/02_execution_prompt_full.md` in full:
+
+1. Confirm execution prerequisites (decision is clear, resources confirmed, scope agreed)
+2. Define execution goal in one sentence
+3. Design scope: what we DO and explicitly what we DO NOT DO
+4. Define required outputs with completion criteria
+5. Break tasks into 60-120 minute units
+6. Assign priority (P1 / P2 / P3)
+7. Set KPIs across 3 layers: Action KPI / Response KPI / Outcome KPI
+8. Design execution log (daily fields)
+9. Separate AI tasks from human decisions
+10. Define risks and execution stop conditions
 
 ## Rules
 
 - Manage work by outputs, not vague activities.
-- Define completion criteria for every output.
-- Define what is explicitly out of scope.
-- KPIs must be measurable.
+- Tasks must have completion criteria (third-party verifiable).
+- KPIs must have numeric targets.
+- "Do not do" items must include a reason.
+- Variables to change per improvement cycle: maximum 2.
 
 ## Output Format
 
@@ -37,50 +54,45 @@ Ask the user for:
 
 ## Execution Goal
 
+## Prerequisites Check
+| Item | Status |
+|---|---|
+
 ## Scope
-
 ### Do
-
 ### Do Not Do
 
 ## Required Outputs
-
-| Output | Description | Completion Criteria |
-|---|---|---|
+| # | Output | Completion Criteria | Owner | Due |
+|---|---|---|---|---|
 
 ## Task Breakdown
-
-| Task | Owner | Time | Deadline | Done When |
+| # | Task | Time | Deadline | Done When |
 |---|---|---|---|---|
 
 ## Priority (P1/P2/P3)
 
 ## KPIs
-
-### Action KPIs (what we control)
-
-### Response KPIs (how the world reacts)
-
-### Outcome KPIs (business result)
+### Action KPIs
+### Response KPIs
+### Outcome KPIs
 
 ## AI vs Human Split
-
 | Task | AI | Human |
 |---|---|---|
 
-## Execution Log
+## Execution Log (daily)
+Date:
+Tasks completed:
+Blockers:
+Metrics:
+Decisions made:
+Tomorrow P1:
 
-Daily log fields:
-- Date:
-- Tasks completed:
-- Blockers:
-- Metrics:
-- Decisions made:
-- Tomorrow's priority:
+## Risks and Stop Conditions
 
 ## Next Action
-
 - Start today:
-- Output due first:
+- First output due:
 - First KPI checkpoint:
 ```
